@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Raviteja Doppalapudi | Senior QA Automation & AI Engineer</title>
+<meta name="description" content="Raviteja Doppalapudi, Senior QA Automation & AI Engineer. Creator of AI Test Generator, an open-source tool that uses AI to generate and run website tests, demonstrated on usa.gov." />
+<meta property="og:title" content="Raviteja Doppalapudi | Senior QA Automation & AI Engineer" />
+<meta property="og:description" content="Creator of AI Test Generator: open-source, AI-generated website testing, demonstrated on usa.gov." />
+<meta property="og:type" content="profile" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#0B2A5B; --blue:#1A5FB4; --blue-2:#2F7DE1; --sky:#E8F0FB;
+    --ink:#14213D; --muted:#4A5872; --line:#DCE3EE; --bg:#FFFFFF; --soft:#F6F8FC;
+    --gold:#C9A227; --ok:#1F7A4D; --ok-bg:#EEF8F2; --ok-line:#9FD3B6;
+    --card:#FFFFFF; --nav-bg:rgba(255,255,255,.92);
+    --hero-bg:radial-gradient(1200px 500px at 85% -10%,rgba(47,125,225,.35),transparent 60%),linear-gradient(160deg,#08204A 0%,#0B2A5B 45%,#123E80 100%);
+    --hero-ink:#FFFFFF; --hero-sub:#DCE8FA; --hero-muted:#C9D8F0; --hero-eyebrow:#BFD4F5;
+    --hero-line:rgba(255,255,255,.18); --fact-bg:rgba(8,32,74,.75);
+    --btn-bg:#FFFFFF; --btn-ink:#0B2A5B; --btn-hover:#E8F0FB; --ghost-line:rgba(255,255,255,.4); --ghost-hover:rgba(255,255,255,.1);
+    --portrait:linear-gradient(135deg,#1A5FB4,#0B2A5B); --portrait-ink:#FFFFFF;
+    --font-body:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; --font-head:var(--font-body); --head-weight:800;
+    --radius:14px; --shadow:0 1px 2px rgba(11,42,91,.06),0 8px 24px rgba(11,42,91,.08);
+    --max:1100px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font-body);color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  a{color:var(--blue)} a:hover{color:var(--navy)}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--navy);color:var(--card);padding:8px 14px;border-radius:8px;z-index:100}
+  .skip:focus{left:8px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);text-decoration:none;letter-spacing:-.01em}
+  .brand .mark{width:34px;height:34px;border-radius:9px;background:var(--portrait);color:var(--portrait-ink);display:grid;place-items:center;font-size:14px}
+  .nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+  .nav ul a{display:block;padding:8px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+  .nav ul a:hover{background:var(--sky);color:var(--navy)}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;color:var(--navy)}
+
+  /* hero */
+  .hero{background:var(--hero-bg);color:var(--hero-ink);padding:88px 0 72px}
+  .hero .grid{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--hero-eyebrow)}
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--gold)}
+  .hero h1{font-family:var(--font-head);font-size:clamp(38px,5.5vw,60px);line-height:1.05;margin:14px 0 10px;letter-spacing:-.02em;font-weight:var(--head-weight)}
+  .hero .role{font-size:clamp(18px,2.2vw,22px);color:var(--hero-sub);font-weight:500;margin:0 0 20px}
+  .hero p.lead{font-size:18px;color:var(--hero-sub);max-width:60ch;margin:0 0 28px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;font-weight:600;text-decoration:none;font-size:16px;border:1px solid transparent}
+  .btn.primary{background:var(--btn-bg);color:var(--btn-ink)} .btn.primary:hover{background:var(--btn-hover);color:var(--btn-ink)}
+  .btn.ghost{border-color:var(--ghost-line);color:var(--hero-ink)} .btn.ghost:hover{background:var(--ghost-hover);color:var(--hero-ink)}
+  .portrait{justify-self:center;width:min(300px,80vw);aspect-ratio:1;border-radius:24px;background:var(--portrait);border:1px solid var(--hero-line);box-shadow:0 30px 60px rgba(0,0,0,.35);display:grid;place-items:center;overflow:hidden;position:relative}
+  .portrait img{width:100%;height:100%;object-fit:cover}
+  .portrait .initials{font-size:96px;font-weight:800;letter-spacing:-.04em;color:var(--portrait-ink);opacity:.95}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hero-line);border-radius:var(--radius);overflow:hidden;margin-top:56px}
+  .fact{background:var(--fact-bg);padding:20px}
+  .fact b{display:block;font-size:26px;letter-spacing:-.01em}
+  .fact span{font-size:14px;color:var(--hero-muted)}
+
+  /* sections */
+  section{padding:84px 0;scroll-margin-top:64px}
+  section.alt{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:760px;margin-bottom:40px}
+  .sec-head .kicker{color:var(--blue);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+  .sec-head h2{font-family:var(--font-head);font-size:clamp(28px,3.4vw,38px);line-height:1.15;margin:8px 0 12px;letter-spacing:-.015em;color:var(--navy)}
+  .sec-head p{color:var(--muted);margin:0}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+  /* contribution */
+  .contrib{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+  dl.pn{margin:0;display:grid;gap:18px}
+  dl.pn div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  dl.pn div:last-child{border-bottom:0;padding-bottom:0}
+  dl.pn dt{font-weight:700;color:var(--navy)}
+  dl.pn dd{margin:0;color:var(--ink)}
+  .repo-card h3{margin:0 0 4px;font-size:22px;color:var(--navy)}
+  .repo-card .sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+  .stat{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+  .stat b{display:block;font-size:22px;color:var(--navy)}
+  .stat span{font-size:13px;color:var(--muted)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .tags li{font-size:13px;background:var(--sky);color:var(--navy);padding:4px 10px;border-radius:999px;font-weight:500}
+  .note{font-size:13px;color:var(--muted);margin-top:12px}
+
+  /* pipeline */
+  .pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px;counter-reset:step}
+  .step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--card);font-weight:700;font-size:15px;margin-bottom:12px}
+  .step h4{margin:0 0 6px;color:var(--navy);font-size:17px}
+  .step p{margin:0;color:var(--muted);font-size:15px}
+  .providers{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+  .providers span.lbl{font-weight:600;color:var(--navy);margin-right:4px}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;font-size:14px}
+  .chip.free{border-color:var(--ok-line);background:var(--ok-bg);color:var(--ok);font-weight:600}
+
+  /* case study */
+  .case{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:center}
+  .big-num{font-size:64px;font-weight:800;color:var(--navy);line-height:1;letter-spacing:-.03em}
+  .big-num small{font-size:22px;color:var(--ok);font-weight:700;margin-left:8px}
+  .shots{display:grid;gap:12px}
+  .shots figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+  .shots img{display:block;width:100%;height:auto}
+  .shots figcaption{font-size:13px;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line)}
+  .shots .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+  /* evidence lists */
+  .ev{display:grid;gap:14px}
+  .ev a.item,.ev div.item{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink)}
+  .ev a.item:hover{border-color:var(--blue);box-shadow:var(--shadow)}
+  .ev .ico{width:44px;height:44px;border-radius:10px;background:var(--sky);display:grid;place-items:center;font-size:20px}
+  .ev .t{font-weight:600;color:var(--navy)}
+  .ev .d{font-size:15px;color:var(--muted)}
+  .ev .meta{font-size:13px;color:var(--muted);white-space:nowrap}
+
+  .quote{position:relative;padding:28px 28px 24px}
+  .quote blockquote{margin:0 0 18px;font-size:17px;color:var(--ink)}
+  .quote blockquote::before{content:"\201C";font-size:56px;line-height:0;vertical-align:-24px;color:var(--gold);margin-right:4px;font-family:Georgia,serif}
+  .quote .who{font-weight:700;color:var(--navy)}
+  .quote .org{font-size:14px;color:var(--muted)}
+
+  .skills h3{margin:0 0 12px;font-size:17px;color:var(--navy)}
+
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+  .contact .links{display:grid;gap:12px}
+  .contact .links a{display:flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--navy);font-weight:600;background:var(--card)}
+  .contact .links a:hover{border-color:var(--blue)}
+
+  footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ================= SKINS: set CONFIG.skin, or preview with ?skin=name ================= */
+  [data-skin="slate"]{ /* Minimal: white hero, near-black type, one blue accent */
+    --navy:#0F172A; --blue:#2563EB; --blue-2:#3B82F6; --sky:#EEF2F7; --ink:#0F172A; --muted:#475569; --line:#E2E8F0; --soft:#F8FAFC; --gold:#2563EB;
+    --hero-bg:linear-gradient(#FFFFFF,#F8FAFC); --hero-ink:#0F172A; --hero-sub:#334155; --hero-muted:#64748B; --hero-eyebrow:#2563EB;
+    --hero-line:#E2E8F0; --fact-bg:#FFFFFF; --btn-bg:#0F172A; --btn-ink:#FFFFFF; --btn-hover:#1E293B; --ghost-line:#CBD5E1; --ghost-hover:#F1F5F9;
+    --portrait:linear-gradient(135deg,#0F172A,#334155);
+  }
+  [data-skin="slate"] .hero{border-bottom:1px solid var(--line)}
+  [data-skin="slate"] .btn.primary:hover{color:#fff}
+
+  [data-skin="midnight"]{ /* Dark mode throughout */
+    --navy:#E6EDF7; --blue:#7FB0FF; --blue-2:#5B9BFF; --sky:#1B2A44; --ink:#D7DEEA; --muted:#94A3B8; --line:#24324A; --bg:#0B1220; --soft:#0F1828; --card:#111C2E;
+    --gold:#F5C451; --ok:#4ADE80; --ok-bg:#0F2A1D; --ok-line:#1F5137; --nav-bg:rgba(11,18,32,.88);
+    --hero-bg:radial-gradient(900px 400px at 80% 0%,rgba(91,155,255,.25),transparent 60%),#0B1220; --hero-line:#24324A; --fact-bg:#111C2E;
+    --btn-bg:#7FB0FF; --btn-ink:#0B1220; --btn-hover:#A5C8FF; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    --portrait:linear-gradient(135deg,#1E3A6E,#0B1220); color-scheme:dark;
+  }
+  [data-skin="midnight"] .hero{border-bottom:1px solid var(--line)}
+
+  [data-skin="academic"]{ /* Scholarly: serif headings, ivory paper, burgundy accent */
+    --navy:#5A1A2B; --blue:#8C2B3F; --blue-2:#A8374F; --sky:#F4EBE4; --ink:#2B2320; --muted:#6B5E57; --line:#E6DAD0; --bg:#FFFDF9; --soft:#FAF5EE; --card:#FFFFFF;
+    --gold:#B08D57; --hero-bg:linear-gradient(180deg,#FBF6EF,#F4EBE1); --hero-ink:#2B2320; --hero-sub:#4A3F3A; --hero-muted:#6B5E57; --hero-eyebrow:#8C2B3F;
+    --hero-line:#E6DAD0; --fact-bg:#FFFDF9; --btn-bg:#5A1A2B; --btn-ink:#FFFFFF; --btn-hover:#73223A; --ghost-line:#CDB9A8; --ghost-hover:#F4EBE4;
+    --portrait:linear-gradient(135deg,#5A1A2B,#8C2B3F);
+    --font-head:"Source Serif 4",Georgia,"Times New Roman",serif; --head-weight:700;
+  }
+  [data-skin="academic"] .hero{border-bottom:1px solid var(--line)}
+  [data-skin="academic"] .btn.primary:hover{color:#fff}
+  [data-skin="academic"] .fact b,[data-skin="academic"] .big-num{font-family:var(--font-head)}
+
+  [data-skin="emerald"]{ /* Fresh, tech-forward green/teal */
+    --navy:#064E3B; --blue:#047857; --blue-2:#10B981; --sky:#E7F6F0; --line:#D6E9E1; --soft:#F4FAF7; --gold:#F59E0B;
+    --hero-bg:radial-gradient(1000px 450px at 90% -10%,rgba(16,185,129,.35),transparent 60%),linear-gradient(160deg,#022C22,#064E3B 55%,#0F766E);
+    --hero-sub:#D1FAE5; --hero-muted:#A7F3D0; --hero-eyebrow:#6EE7B7; --fact-bg:rgba(2,44,34,.7); --btn-ink:#064E3B; --btn-hover:#E7F6F0;
+    --portrait:linear-gradient(135deg,#047857,#022C22);
+  }
+
+  [data-skin="graphite"]{ /* Executive: charcoal hero, warm gold accent */
+    --navy:#1F2328; --blue:#9A6B14; --blue-2:#C9A227; --sky:#F5F1E6; --ink:#1F2328; --muted:#57606A; --line:#E4E1D8; --soft:#FAF9F6; --gold:#C9A227;
+    --hero-bg:linear-gradient(160deg,#111315,#1F2328 60%,#2B3036); --hero-sub:#E6E2D6; --hero-muted:#B9B4A6; --hero-eyebrow:#E0C26A;
+    --hero-line:rgba(255,255,255,.12); --fact-bg:rgba(17,19,21,.75); --btn-bg:#C9A227; --btn-ink:#111315; --btn-hover:#E0C26A;
+    --portrait:linear-gradient(135deg,#2B3036,#111315);
+  }
+
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  @media (max-width:920px){
+    .hero .grid,.contrib,.case,.contact,.two{grid-template-columns:1fr}
+    .portrait{order:-1;width:180px}
+    .facts{grid-template-columns:repeat(2,1fr)}
+    .pipeline,.three{grid-template-columns:1fr 1fr}
+    .nav ul{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:12px 24px;border-bottom:1px solid var(--line)}
+    .nav ul.open{display:flex}
+    .menu-btn{display:block}
+  }
+  @media (max-width:560px){
+    .pipeline,.three,.stats{grid-template-columns:1fr}
+    dl.pn div{grid-template-columns:1fr;gap:4px}
+    .shots .row{grid-template-columns:1fr}
+    .ev a.item,.ev div.item{grid-template-columns:36px 1fr}
+    .ev .meta{grid-column:2}
+  }
+  @media print{header.nav,.btns,.menu-btn{display:none}.hero{background:#fff;color:#000;padding:24px 0}.hero *{color:#000!important}.reveal{opacity:1;transform:none}section{padding:24px 0;break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!--
+  ============================================================================
+  EDIT HERE. Everything on the page is generated from this CONFIG.
+  - Only add items you can back up with a public link. Reviewers check them.
+  - A section whose list is empty is hidden automatically.
+  ============================================================================
+-->
+<script>
+const CONFIG = {
+  name: "Raviteja Doppalapudi",
+  initials: "RD",
+  role: "Senior QA Automation & AI Engineer",
+  location: "",                 // e.g. "Dallas, Texas, USA". Leave "" to hide
+  photo: "",                    // e.g. "photo.jpg" in this repo. Leave "" to show initials
+  github: "raviteja-doppalapudi",
+  repo: "ai-test-case-generator",
+  email: "",                    // e.g. "you@example.com"
+  linkedin: "",                 // full URL
+  scholar: "",                  // full URL, optional
+  resume: "",                   // e.g. "resume.pdf" in this repo, optional
+  lastUpdated: "December 2026",
+
+  // SKIN: "federal" (default navy) | "slate" | "midnight" | "academic" | "emerald" | "graphite"
+  // Preview any skin without editing: add ?skin=academic to the URL.
+  skin: "federal",
+
+  // Headline numbers. Keep every one of them checkable.
+  facts: [
+    { value: "usa.gov", label: "Federal portal used for the live test" },
+    { value: "100%",    label: "Pass rate on 8 AI-generated tests" },
+    { value: "5",       label: "AI providers supported, one free and local" },
+    { value: "MIT",     label: "Open-source licence" }
+  ],
+
+  // EVIDENCE OF IMPACT: adoption, usage, independent coverage, citations.
+  // { icon:"🏛️", title:"Used by ...", detail:"...", meta:"2026", url:"https://..." }
+  impact: [],
+
+  // MERGED upstream contributions only. Link the PR.
+  // { icon:"🔀", title:"uswds/uswds #1234", detail:"What it fixed or added and why it matters", meta:"Merged · Mar 2026", url:"https://github.com/uswds/uswds/pull/1234" }
+  openSource: [],
+
+  // Articles, papers, talks, podcasts.
+  // { icon:"📝", title:"Title", detail:"Venue / publication", meta:"Jun 2026", url:"https://..." }
+  writing: [],
+
+  // Judging, peer review, mentoring, hackathon panels, program committees.
+  // { icon:"⚖️", title:"Judge, XYZ Hackathon 2026", detail:"Reviewed N submissions", meta:"2026", url:"https://..." }
+  judging: [],
+
+  // Awards and honours.
+  // { icon:"🏆", title:"Award", detail:"Awarding body", meta:"2026", url:"https://..." }
+  awards: [],
+
+  // Real recommendations, with permission. Link to the source if it is public.
+  // { quote:"...", name:"Full Name", org:"Title, Organisation", url:"https://..." }
+  recommendations: [],
+
+  // Certifications. Shown last, as a short list.
+  // { name:"ISTQB Advanced Test Automation Engineer", url:"https://..." }
+  certifications: [],
+
+  skills: {
+    "Test automation": ["Playwright","Jest","Allure","End-to-end testing","Test design"],
+    "AI / LLM": ["Ollama (local LLMs)","Anthropic Claude","OpenAI","Google Gemini","Mistral","LangChain","Prompt engineering"],
+    "Accessibility & public sector": ["Section 508","WCAG","U.S. Web Design System","CMS Design System"],
+    "Engineering": ["TypeScript","Python","Node.js","GitHub Actions","OpenTelemetry"]
+  }
+};
+// Apply the skin before anything paints, so the page never flashes the default theme.
+(function(){ const q = new URLSearchParams(location.search).get("skin"), k = q || CONFIG.skin;
+  if (k && k !== "federal") document.documentElement.setAttribute("data-skin", k); })();
+</script>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark" id="nav-mark">RD</span><span id="nav-name">Raviteja Doppalapudi</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-list">Menu</button>
+    <nav aria-label="Primary">
+      <ul id="nav-list">
+        <li><a href="#contribution">Contribution</a></li>
+        <li><a href="#validation">Validation</a></li>
+        <li data-sec="impact"><a href="#impact">Impact</a></li>
+        <li data-sec="opensource"><a href="#opensource">Open source</a></li>
+        <li data-sec="recognition"><a href="#recognition">Recognition</a></li>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <span class="eyebrow">AI-driven quality engineering</span>
+          <h1 id="hero-name">Raviteja Doppalapudi</h1>
+          <p class="role" id="hero-role">Senior QA Automation &amp; AI Engineer</p>
+          <p class="lead">I build open-source tools that make <strong>website testing</strong> fast, free and available to every team, including public-sector teams with no dedicated QA staff. My tool, <strong>AI Test Generator</strong>, turns one URL into a full set of executed tests and a report, and it has been demonstrated on the U.S. government's own portal, <strong>usa.gov</strong>.</p>
+          <div class="btns" id="hero-btns"></div>
+        </div>
+        <div class="portrait" id="portrait" aria-hidden="true"><span class="initials">RD</span></div>
+      </div>
+      <div class="facts" id="facts"></div>
+    </div>
+  </div>
+
+  <!-- ORIGINAL CONTRIBUTION -->
+  <section id="contribution">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Original contribution</div>
+        <h2>AI Test Generator: from one URL to tests that have been run, with no code</h2>
+        <p>An open-source tool that uses large language models to analyse a live website, write prioritised test cases, run them in a real browser and produce an audit-ready report.</p>
+      </div>
+
+      <div class="contrib">
+        <div class="card reveal">
+          <dl class="pn">
+            <div><dt>Problem</dt><dd>Writing automated web tests by hand is slow and needs programming skills. Small organisations and many public-sector websites don't have specialist QA engineers, so serious bugs and broken user journeys reach the public.</dd></div>
+            <div><dt>Approach</dt><dd>A four-stage pipeline (analyse, generate, run, report) that turns any web address into Playwright tests and an Allure report, all from a single command.</dd></div>
+            <div><dt>What's new</dt><dd>It works with any of five LLM providers, including a <strong>free, fully local model (Ollama)</strong>. That means it can run with no API key, no cost and no data leaving the machine, which matters for government and regulated settings.</dd></div>
+            <div><dt>Who benefits</dt><dd>People without technical skills who own websites, QA engineers, developers who need test coverage quickly, and teams with no QA staff.</dd></div>
+            <div><dt>Openness</dt><dd>MIT-licensed, with a contributing guide, code of conduct, unit tests, CI and labelled starter issues so that others can extend it.</dd></div>
+          </dl>
+        </div>
+
+        <aside class="card repo-card reveal" aria-label="Repository">
+          <h3>ai-test-case-generator</h3>
+          <p class="sub">TypeScript · Playwright · LLMs</p>
+          <div class="stats" aria-live="polite">
+            <div class="stat"><b id="st-stars">–</b><span>Stars</span></div>
+            <div class="stat"><b id="st-forks">–</b><span>Forks</span></div>
+            <div class="stat"><b id="st-issues">–</b><span>Open issues</span></div>
+          </div>
+          <ul class="tags">
+            <li>playwright</li><li>test-automation</li><li>llm</li><li>local-ai</li><li>ollama</li><li>accessibility</li><li>no-code-testing</li><li>allure-reports</li>
+          </ul>
+          <div class="btns" style="margin-top:20px">
+            <a class="btn primary" style="border-color:var(--line)" id="repo-link" href="#">View source on GitHub ↗</a>
+          </div>
+          <p class="note">Figures load live from GitHub's public API.</p>
+        </aside>
+      </div>
+
+      <div class="pipeline">
+        <div class="step reveal"><h4>Analyse</h4><p>Opens the live site in Chromium and maps its forms, inputs, buttons, navigation and headings.</p></div>
+        <div class="step reveal"><h4>Generate</h4><p>An LLM writes test cases ranked High, Medium or Low priority.</p></div>
+        <div class="step reveal"><h4>Run</h4><p>Turns them into Playwright tests and runs them against the real site.</p></div>
+        <div class="step reveal"><h4>Report</h4><p>Opens an Allure report with pass/fail results and run details.</p></div>
+      </div>
+
+      <div class="providers reveal">
+        <span class="lbl">Works with:</span>
+        <span class="chip free">Ollama · free &amp; local</span>
+        <span class="chip">Anthropic Claude</span>
+        <span class="chip">OpenAI GPT</span>
+        <span class="chip">Google Gemini</span>
+        <span class="chip">Mistral</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALIDATION -->
+  <section id="validation" class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Validation</div>
+        <h2>Demonstrated on a U.S. federal government website</h2>
+        <p>The tool was run against <a href="https://www.usa.gov" rel="noopener">usa.gov</a>, the official web portal of the United States government, using only the free local model.</p>
+      </div>
+      <div class="case">
+        <div class="reveal">
+          <div class="big-num">8 / 8<small>passed</small></div>
+          <p style="color:var(--muted);margin:12px 0 20px">AI-generated tests run against usa.gov, covering forms, buttons, navigation, input validation, headings, layout and edge cases.</p>
+          <ul style="margin:0;padding-left:20px;color:var(--ink)">
+            <li>No API key and no paid service</li>
+            <li>No test code written by hand</li>
+            <li>Full results kept in an Allure report</li>
+          </ul>
+          <div class="btns" style="margin-top:24px"><a class="btn primary" style="border-color:var(--line)" id="demo-link" href="#">See the published results ↗</a></div>
+        </div>
+        <div class="shots reveal" id="shots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT (hidden when empty) -->
+  <section id="impact" data-sec="impact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Impact</div>
+        <h2>Adoption and independent recognition</h2>
+        <p>Evidence that others use, cite or build on this work.</p>
+      </div>
+      <div class="ev" id="impact-list"></div>
+    </div>
+  </section>
+
+  <!-- OPEN SOURCE (hidden when empty) -->
+  <section id="opensource" class="alt" data-sec="opensource">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Open source</div>
+        <h2>Contributions to widely used projects</h2>
+        <p>Merged work in projects that U.S. government digital services and the AI and observability communities rely on.</p>
+      </div>
+      <div class="ev" id="os-list"></div>
+    </div>
+  </section>
+
+  <!-- RECOGNITION (hidden when all empty) -->
+  <section id="recognition" data-sec="recognition">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Recognition</div>
+        <h2>Awards, judging, writing and recommendations</h2>
+      </div>
+      <div id="rec-blocks" style="display:grid;gap:40px"></div>
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section id="expertise" class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Expertise</div>
+        <h2>Areas of specialisation</h2>
+      </div>
+      <div class="two skills" id="skills"></div>
+      <div id="certs" style="margin-top:32px"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact">
+      <div class="reveal">
+        <div class="sec-head" style="margin-bottom:0">
+          <div class="kicker">Contact</div>
+          <h2>Let's talk</h2>
+          <p>I'm open to collaboration on AI-assisted testing, accessibility and open-source tools for the public sector.</p>
+        </div>
+      </div>
+      <div class="links reveal" id="contact-links"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span id="foot-name">© Raviteja Doppalapudi</span>
+    <span id="foot-upd"></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const C = CONFIG, $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeUrl = u => /^(https?:|mailto:|[\w./-]+$)/i.test(u||"") ? u : "#";
+  const repoUrl = `https://github.com/${C.github}/${C.repo}`;
+  const raw = f => `https://raw.githubusercontent.com/${C.github}/${C.repo}/main/docs/screenshots/${f}`;
+
+  // identity
+  document.title = `${C.name} | ${C.role}`;
+  $("#nav-name").textContent = C.name; $("#nav-mark").textContent = C.initials;
+  $("#hero-name").textContent = C.name; $("#hero-role").textContent = C.role + (C.location ? ` · ${C.location}` : "");
+  $("#foot-name").textContent = `© ${new Date().getFullYear()} ${C.name}`;
+  $("#foot-upd").textContent = C.lastUpdated ? `Last updated ${C.lastUpdated}` : "";
+  if (C.photo) $("#portrait").innerHTML = `<img src="${esc(safeUrl(C.photo))}" alt="">`;
+  else $("#portrait .initials").textContent = C.initials;
+
+  // hero buttons
+  const hb = [`<a class="btn primary" href="#contribution">See my work</a>`, `<a class="btn ghost" href="https://github.com/${esc(C.github)}">GitHub ↗</a>`];
+  if (C.resume) hb.push(`<a class="btn ghost" href="${esc(safeUrl(C.resume))}">Download CV</a>`);
+  if (C.linkedin) hb.push(`<a class="btn ghost" href="${esc(safeUrl(C.linkedin))}">LinkedIn ↗</a>`);
+  $("#hero-btns").innerHTML = hb.join("");
+
+  $("#facts").innerHTML = C.facts.map(f => `<div class="fact"><b>${esc(f.value)}</b><span>${esc(f.label)}</span></div>`).join("");
+  $("#repo-link").href = repoUrl;
+  $("#demo-link").href = repoUrl + "#live-demo--tested-on-a-us-federal-government-website";
+
+  // screenshots
+  $("#shots").innerHTML = `
+    <figure><img src="${raw("allure-overview.png")}" alt="Allure report overview for the usa.gov test run, showing all tests passed" loading="lazy"><figcaption>Allure report overview, usa.gov run</figcaption></figure>
+    <div class="row">
+      <figure><img src="${raw("allure-suites.png")}" alt="Allure suites view listing each AI-generated test and its result" loading="lazy"><figcaption>Each test and its result</figcaption></figure>
+      <figure><img src="${raw("terminal.png")}" alt="Terminal output showing the generated test plan and priorities" loading="lazy"><figcaption>Generated test plan</figcaption></figure>
+    </div>`;
+  document.querySelectorAll("#shots img").forEach(img => img.addEventListener("error", () => img.closest("figure").remove()));
+
+  // evidence lists
+  const item = e => {
+    const inner = `<span class="ico" aria-hidden="true">${esc(e.icon||"•")}</span><span><span class="t">${esc(e.title)}</span><br><span class="d">${esc(e.detail||"")}</span></span><span class="meta">${esc(e.meta||"")}</span>`;
+    return e.url ? `<a class="item" href="${esc(safeUrl(e.url))}" rel="noopener">${inner}</a>` : `<div class="item">${inner}</div>`;
+  };
+  const hide = key => document.querySelectorAll(`[data-sec="${key}"]`).forEach(n => n.remove());
+
+  C.impact.length ? $("#impact-list").innerHTML = C.impact.map(item).join("") : hide("impact");
+  C.openSource.length ? $("#os-list").innerHTML = C.openSource.map(item).join("") : hide("opensource");
+
+  const blocks = [];
+  if (C.awards.length) blocks.push(`<div><h3 style="color:var(--navy);margin:0 0 14px">Awards &amp; honours</h3><div class="ev">${C.awards.map(item).join("")}</div></div>`);
+  if (C.judging.length) blocks.push(`<div><h3 style="color:var(--navy);margin:0 0 14px">Judging &amp; peer review</h3><div class="ev">${C.judging.map(item).join("")}</div></div>`);
+  if (C.writing.length) blocks.push(`<div><h3 style="color:var(--navy);margin:0 0 14px">Writing &amp; talks</h3><div class="ev">${C.writing.map(item).join("")}</div></div>`);
+  if (C.recommendations.length) blocks.push(`<div><h3 style="color:var(--navy);margin:0 0 14px">Recommendations</h3><div class="two">${C.recommendations.map(r => `<figure class="card quote" style="margin:0"><blockquote>${esc(r.quote)}</blockquote><figcaption><div class="who">${r.url?`<a href="${esc(safeUrl(r.url))}" rel="noopener">${esc(r.name)}</a>`:esc(r.name)}</div><div class="org">${esc(r.org||"")}</div></figcaption></figure>`).join("")}</div></div>`);
+  blocks.length ? $("#rec-blocks").innerHTML = blocks.join("") : hide("recognition");
+
+  // skills + certs
+  $("#skills").innerHTML = Object.entries(C.skills).map(([k,v]) => `<div class="card reveal"><h3>${esc(k)}</h3><ul class="tags">${v.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`).join("");
+  if (C.certifications.length) $("#certs").innerHTML = `<h3 style="color:var(--navy);font-size:17px;margin:0 0 12px">Certifications</h3><ul class="tags">${C.certifications.map(c => `<li>${c.url?`<a href="${esc(safeUrl(c.url))}" rel="noopener" style="color:inherit">${esc(c.name)}</a>`:esc(c.name)}</li>`).join("")}</ul>`;
+
+  // contact
+  const cl = [];
+  if (C.email) cl.push(`<a href="mailto:${esc(C.email)}">✉️ ${esc(C.email)}</a>`);
+  if (C.linkedin) cl.push(`<a href="${esc(safeUrl(C.linkedin))}" rel="noopener">💼 LinkedIn</a>`);
+  if (C.scholar) cl.push(`<a href="${esc(safeUrl(C.scholar))}" rel="noopener">🎓 Google Scholar</a>`);
+  cl.push(`<a href="https://github.com/${esc(C.github)}" rel="noopener">🐙 github.com/${esc(C.github)}</a>`);
+  $("#contact-links").innerHTML = cl.join("");
+
+  // live repo stats
+  fetch(`https://api.github.com/repos/${C.github}/${C.repo}`).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d) return;
+    $("#st-stars").textContent = d.stargazers_count; $("#st-forks").textContent = d.forks_count; $("#st-issues").textContent = d.open_issues_count;
+  }).catch(()=>{});
+
+  // mobile menu
+  const btn = $(".menu-btn"), list = $("#nav-list");
+  btn.addEventListener("click", () => { const o = list.classList.toggle("open"); btn.setAttribute("aria-expanded", o); });
+  list.addEventListener("click", e => { if (e.target.tagName === "A") { list.classList.remove("open"); btn.setAttribute("aria-expanded", false); } });
+
+  // reveal on scroll
+  const els = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+    els.forEach(el => io.observe(el));
+  } else els.forEach(el => el.classList.add("in"));
+})();
+</script>
+</body>
+</html>
