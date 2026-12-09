@@ -8,6 +8,10 @@
 <meta property="og:title" content="Raviteja Doppalapudi | Senior QA Automation & AI Engineer" />
 <meta property="og:description" content="Creator of AI Test Generator: open-source, AI-generated website testing, demonstrated on usa.gov." />
 <meta property="og:type" content="profile" />
+<meta property="og:image" content="https://raviteja-doppalapudi.github.io/photo.jpg" />
+<meta property="og:image:alt" content="Portrait of Raviteja Doppalapudi" />
+<meta name="twitter:card" content="summary" />
+<link rel="preload" as="image" href="photo.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
@@ -58,8 +62,8 @@
   .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;font-weight:600;text-decoration:none;font-size:16px;border:1px solid transparent}
   .btn.primary{background:var(--btn-bg);color:var(--btn-ink)} .btn.primary:hover{background:var(--btn-hover);color:var(--btn-ink)}
   .btn.ghost{border-color:var(--ghost-line);color:var(--hero-ink)} .btn.ghost:hover{background:var(--ghost-hover);color:var(--hero-ink)}
-  .portrait{justify-self:center;width:min(300px,80vw);aspect-ratio:1;border-radius:24px;background:var(--portrait);border:1px solid var(--hero-line);box-shadow:0 30px 60px rgba(0,0,0,.35);display:grid;place-items:center;overflow:hidden;position:relative}
-  .portrait img{width:100%;height:100%;object-fit:cover}
+  .portrait{justify-self:center;width:min(320px,80vw);aspect-ratio:4/5;border-radius:24px;background:var(--portrait);border:1px solid var(--hero-line);box-shadow:0 30px 60px rgba(0,0,0,.35);display:grid;place-items:center;overflow:hidden;position:relative}
+  .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
   .portrait .initials{font-size:96px;font-weight:800;letter-spacing:-.04em;color:var(--portrait-ink);opacity:.95}
   .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hero-line);border-radius:var(--radius);overflow:hidden;margin-top:56px}
   .fact{background:var(--fact-bg);padding:20px}
@@ -192,7 +196,7 @@
 
   @media (max-width:920px){
     .hero .grid,.contrib,.case,.contact,.two{grid-template-columns:1fr}
-    .portrait{order:-1;width:180px}
+    .portrait{order:-1;width:200px}
     .facts{grid-template-columns:repeat(2,1fr)}
     .pipeline,.three{grid-template-columns:1fr 1fr}
     .nav ul{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:12px 24px;border-bottom:1px solid var(--line)}
@@ -225,7 +229,7 @@ const CONFIG = {
   initials: "RD",
   role: "Senior QA Automation & AI Engineer",
   location: "",                 // e.g. "Dallas, Texas, USA". Leave "" to hide
-  photo: "",                    // e.g. "photo.jpg" in this repo. Leave "" to show initials
+  photo: "photo.jpg",           // e.g. "photo.jpg" in this repo. Leave "" to show initials
   github: "raviteja-doppalapudi",
   repo: "ai-test-case-generator",
   email: "",                    // e.g. "you@example.com"
@@ -485,7 +489,13 @@ const CONFIG = {
   $("#hero-name").textContent = C.name; $("#hero-role").textContent = C.role + (C.location ? ` · ${C.location}` : "");
   $("#foot-name").textContent = `© ${new Date().getFullYear()} ${C.name}`;
   $("#foot-upd").textContent = C.lastUpdated ? `Last updated ${C.lastUpdated}` : "";
-  if (C.photo) $("#portrait").innerHTML = `<img src="${esc(safeUrl(C.photo))}" alt="">`;
+  if (C.photo) {
+    const p = $("#portrait");
+    p.removeAttribute("aria-hidden");
+    p.innerHTML = `<img src="${esc(safeUrl(C.photo))}" alt="Portrait of ${esc(C.name)}" width="640" height="800" fetchpriority="high">`;
+    // If the photo is missing, fall back to the initials.
+    p.querySelector("img").addEventListener("error", () => { p.setAttribute("aria-hidden", "true"); p.innerHTML = `<span class="initials">${esc(C.initials)}</span>`; });
+  }
   else $("#portrait .initials").textContent = C.initials;
 
   // hero buttons
